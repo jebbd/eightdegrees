@@ -1,74 +1,158 @@
-README
-================
+
+# eightdegrees <img src="man/figures/logo.png" align="right" height="139" alt="" />
 
 <!-- badges: start -->
 
-[![R build
-status](https://github.com/jebbd/eightdegrees/workflows/R-CMD-check/badge.svg)](https://github.com/jebbd/eightdegrees/actions)
-[![GitHub
-version](https://img.shields.io/badge/version-0.3.1-success)](https://github.com/jebbd/eightdegrees/)
-[![CC-0
-license](https://img.shields.io/badge/License-CC--0-blue.svg)](https://creativecommons.org/licenses/by-nd/4.0)
+[![R-CMD-check](https://github.com/jebbd/eightdegrees/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/jebbd/eightdegrees/actions/workflows/R-CMD-check.yaml)
+[![License:
+CC0-1.0](https://img.shields.io/badge/License-CC0%201.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
 [![Lifecycle:
-stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://www.tidyverse.org/lifecycle/#stable)
+stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 <!-- badges: end -->
-<img align="right" src="inst/pngs/hex_sticker.png" width=150 height=150>
 
-## Eight Degrees Brewing
+`eightdegrees` provides discrete colour palettes, palette functions, and
+`ggplot2` colour and fill scales inspired by the core range and
+limited-edition Irish Munro series from Eight Degrees Brewing, an
+independent Irish brewery in Mitchelstown, County Cork.
 
-[Eight Degrees Brewing](https://www.eightdegrees.ie/) are an Irish
-brewery in Cork. I was inspired by the colour palette of their limited
-edition, Munro series.
+## Installation
 
-Both scale\_colour\_\* and scale\_fill\_\* functions are included. The
-structure of this package is heavily inspired by the
-[{colorblindr}](https://github.com/clauswilke/colorblindr) 📦.
-
-``` r
-install.packages("remotes")
-remotes::install_github("jebbd/eightdegrees")
-```
-
-### Munro Series
-
-8 colour paired palettes based on the limited edition Munro series
+You can install `eightdegrees` from CRAN once released, or install the
+development version from GitHub:
 
 ``` r
-colorblindr::gg_color_swatches(8)+scale_fill_munro()
+# Install from CRAN (once available)
+install.packages("eightdegrees")
 
-tibble(
-  a=rnorm(100),b=rnorm(100,mean=1),c=rnorm(100,mean=2),d=rnorm(100,mean=3),
-  e=rnorm(100),f=rnorm(100,mean=-1),g=rnorm(100,mean=-2),h=rnorm(100,mean=-3)
-  )%>%
-    pivot_longer(everything(),names_to="letters",values_to="values")%>%
-    ggplot(aes(x=values,y=letters,fill=letters))+geom_density_ridges2()+
-      scale_fill_munro(guide=NULL)+theme_ridges()+labs(y="",x="")
+# Or install the development version from GitHub
+# install.packages("devtools")
+devtools::install_github("jebbd/eightdegrees")
 ```
 
-![munro palette](inst/pngs/munro.png)
+## Palettes
 
-### Core Range
-
-6 colour palette based on the core range from 8 degrees brewing
+`eightdegrees` exports two named palette vectors (`Munro` and
+`CoreRange`), two bare palette functions (`munro_pal()` and
+`core_range_pal()`), and corresponding `ggplot2` discrete scale
+functions (`scale_colour_*()`, `scale_color_*()`, and `scale_fill_*()`).
 
 ``` r
-colorblindr::gg_color_swatches(6)+scale_fill_core_range()
+library(eightdegrees)
+library(ggplot2)
 
-tibble(
-  a=rnorm(100),b=rnorm(100,mean=1),c=rnorm(100,mean=2),
-  d=rnorm(100),e=rnorm(100,mean=-1),f=rnorm(100,mean=-2)
-  )%>%
-    pivot_longer(everything(),names_to="letters",values_to="values")%>%
-    ggplot(aes(x=values,y=letters,fill=letters))+geom_density_ridges2()+
-      scale_fill_core_range(guide=NULL)+theme_ridges()+labs(y="",x="")
+swatch_df <- function(pal, palette_name) {
+  data.frame(
+    palette = palette_name,
+    x = seq_along(pal),
+    name = names(pal),
+    hex = unname(pal)
+  )
+}
+
+swatches <- rbind(
+  swatch_df(Munro, "Munro (8 colours)"),
+  swatch_df(CoreRange, "CoreRange (6 colours)")
+)
+swatches$palette <- factor(
+  swatches$palette,
+  levels = c("Munro (8 colours)", "CoreRange (6 colours)")
+)
+
+swatches |>
+  ggplot(aes(x = x, y = 1, fill = hex)) +
+  geom_tile(width = 0.92, height = 0.72) +
+  geom_text(
+    aes(label = paste0(name, "\n", hex)),
+    y = 0.48,
+    size = 2.6,
+    lineheight = 0.95
+  ) +
+  scale_fill_identity(guide = "none") +
+  facet_wrap(~ palette, ncol = 1, scales = "free_x") +
+  coord_cartesian(ylim = c(0.25, 1.45), clip = "off") +
+  theme_void(base_size = 11) +
+  theme(
+    strip.text = element_text(face = "bold", hjust = 0, margin = margin(b = 4)),
+    plot.margin = margin(6, 8, 6, 8)
+  )
 ```
 
-![core range palette](inst/pngs/core_range.png)
+<img src="man/figures/README-swatches-1.png" alt="" width="100%" />
 
-------------------------------------------------------------------------
+Eight Degrees Brewing concluded the Irish Munro series at six beers in
+2020 (*Hill of the Serpent*, *Glen of Imaal*, *The Pilgrims Path*, *Fort
+of the Fianna*, *Devils Ladder*, and *The Black Road*). To preserve the
+8-colour paired palette structure, `Munro` retains two unbrewed
+companion tints named `Dusty Rose` (`#DF93A8`) and `Golden Grass`
+(`#E3A428`).
 
-**Unfortunately these palettes are not colourblind safe**<br> But if you
-request two colours from either palette the returned pair is a
-colourblind safe blue and orange.
+## Usage with `ggplot2`
 
-![colorblind grid](inst/pngs/colorblind_grid.png)
+Use `scale_colour_munro()` / `scale_fill_munro()` and
+`scale_colour_core_range()` / `scale_fill_core_range()` (with
+American-spelling aliases `scale_color_*()`) in `ggplot2` (&gt;= 3.5.0).
+All scale functions support `direction = -1` to reverse palette order.
+
+``` r
+iris |>
+  ggplot(aes(x = Sepal.Length, y = Sepal.Width, colour = Species)) +
+  geom_point(size = 2.5, alpha = 0.9) +
+  scale_colour_munro("Species") +
+  theme_minimal()
+```
+
+<img src="man/figures/README-iris-point-1.png" alt="" width="100%" />
+
+``` r
+iris |>
+  ggplot(aes(x = Species, y = Petal.Length, fill = Species)) +
+  geom_violin(alpha = 0.9, trim = FALSE) +
+  scale_fill_core_range(direction = -1, guide = "none") +
+  theme_minimal()
+```
+
+<img src="man/figures/README-iris-violin-1.png" alt="" width="100%" />
+
+### `ggplot2` &gt;= 4.0.0 theme palettes
+
+With `ggplot2` 4.0.0 or later, you can pass the bare palette functions
+`munro_pal` and `core_range_pal` directly to `theme()` (or
+`update_theme()`) to set discrete palettes without adding individual
+`scale_*()` layers:
+
+``` r
+iris |>
+  ggplot(aes(x = Petal.Length, y = Petal.Width, colour = Species)) +
+  geom_point(size = 2.5, alpha = 0.9) +
+  theme_minimal() +
+  theme(palette.colour.discrete = munro_pal)
+```
+
+<img src="man/figures/README-ggplot2-theme-1.png" alt="" width="100%" />
+
+## Colour-vision deficiency
+
+The full 8-colour `Munro` and 6-colour `CoreRange` palettes are **not**
+colourblind-safe. However, requesting two colours from either palette
+(`munro_pal(2)` or `core_range_pal(2)`) returns a colourblind-safe
+blue-and-orange pair (`munro_pal(2)` specifically selects
+`Glen of Imaal` and `Fort of the Fianna` rather than the first two blue
+shades).
+
+``` r
+colorspace::swatchplot(
+  "Munro (8)" = munro_pal(),
+  "Munro (2)" = munro_pal(2),
+  "CoreRange (6)" = core_range_pal(),
+  "CoreRange (2)" = core_range_pal(2),
+  cvd = TRUE
+)
+```
+
+<img src="man/figures/README-cvd-comparison-1.png" alt="" width="100%" />
+
+## Disclaimer
+
+This package is an independent fan project inspired by the packaging
+artwork of Eight Degrees Brewing. It is not affiliated with, endorsed
+by, or sponsored by Eight Degrees Brewing.
