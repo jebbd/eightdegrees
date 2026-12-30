@@ -3,7 +3,10 @@
 .RData
 .Ruserdata
 README_files
+README.html
 inst/doc
 doc
 Meta
 .DS_Store
+*.tar.gz
+*.Rcheck/
