@@ -1,0 +1,20 @@
+url: https://jebbd.github.io/eightdegrees/
+
+template:
+  bootstrap: 5
+
+development:
+  mode: auto
+
+reference:
+  - title: Palettes
+    contents:
+      - CoreRange
+      - Munro
+  - title: Palette functions
+    contents:
+      - core_range_pal
+      - munro_pal
+  - title: Scales
+    contents:
+      - starts_with("scale_")
