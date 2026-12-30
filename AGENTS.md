@@ -9,7 +9,8 @@ This file defines collaboration rules, key architectural decisions, and the rele
 * **Atomic commits:** Keep every commit small, self-contained, and focused on a single logical change with a clear commit message. Only group generated outputs (`NAMESPACE`, `man/*.Rd`, knitted `README.md`) with the source changes that produced them.
 * **Parallel subagents via branches & PRs:** When an implementation plan contains independent tasks that can run in parallel, assign them to subagents working on separate git branches created off `agy/upgrades`, and raise PRs to merge those branches back into `agy/upgrades`. PRs are human approved only before merging to the parent branch - no exceptions.
 * **Respect phase ordering:** Do not parallelize tasks that depend on upstream API/export changes (for example, `R/*.R` exports and `roxygen2::roxygenise()` must land before tests or `devtools::build_readme()` depend on them).
-* **CRAN build hygiene:** Keep `^AGENTS\.md$`, `^agy$`, `^\.DS_Store$`, and `^cran-comments\.md$` in `.Rbuildignore` so non-package files never trigger `R CMD check --as-cran` NOTEs or ship in CRAN tarballs.
+* **Code style:** Enforce the [tidyverse style guide](https://style.tidyverse.org/) throughout the repo using `styler::style_pkg()` and `lintr::lint_package()` (0 lints required; enforced in `.github/workflows/lint.yaml`). `CoreRange` and `Munro` intentionally retain `CamelCase` with `# nolint: object_name_linter.` exemptions.
+* **CRAN build hygiene:** Keep `^AGENTS\.md$`, `^agy$`, `^\.DS_Store$`, `^\.lintr$`, and `^cran-comments\.md$` in `.Rbuildignore` so non-package files never trigger `R CMD check --as-cran` NOTEs or ship in CRAN tarballs.
 * **Local toolchain:** Run checks against upgraded local system R (`>= 4.6`, CRAN binaries — not Docker).
 
 ---
@@ -67,6 +68,8 @@ These decisions were finalized during brainstorming and formal design review and
 
 ## 4. Standard Verification Commands
 
+* `styler::style_pkg()` — format R source and test files to the tidyverse style guide
+* `pkgload::load_all(quiet = TRUE); lintr::lint_package()` — verify 0 tidyverse style lints
 * `roxygen2::roxygenise()` — regenerate `NAMESPACE` and `man/*.Rd`
 * `devtools::test()` — run `testthat` edition 3 unit & `ggplot2::layer_data(p)` scale tests
 * `devtools::build_readme()` — knit `README.Rmd` -> `README.md` and `man/figures/README-*.png`

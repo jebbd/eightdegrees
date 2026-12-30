@@ -25,7 +25,7 @@
 #'
 #' @rdname Palettes
 #' @export
-CoreRange <- c(
+CoreRange <- c( # nolint: object_name_linter.
   `Howling Gale` = "#4097C1",
   `Amber Ella` = "#CE5E3C",
   `Knockmealdown` = "#538A4B",
@@ -36,7 +36,7 @@ CoreRange <- c(
 
 #' @rdname Palettes
 #' @export
-Munro <- c(
+Munro <- c( # nolint: object_name_linter.
   `Hill of the Serpent` = "#015576",
   `Glen of Imaal` = "#6F92B2",
   `The Pilgrims Path` = "#9E3776",

@@ -1,4 +1,4 @@
-test_that("CoreRange and Munro palette vectors have expected structure and names", {
+test_that("CoreRange and Munro vectors have expected structure and names", {
   expect_type(CoreRange, "character")
   expect_type(Munro, "character")
   expect_length(CoreRange, 6L)
@@ -63,20 +63,24 @@ test_that("palette functions handle n == 0, defaults, and in-bounds counts", {
     rev_cols <- munro_pal(n, direction = -1)
     expect_null(names(fwd))
     expect_null(names(rev_cols))
-    expected <- if (n == 2L) c("#6F92B2", "#DC6F14") else unname(Munro[seq_len(n)])
+    expected <- if (n == 2L) {
+      c("#6F92B2", "#DC6F14")
+    } else {
+      unname(Munro[seq_len(n)])
+    }
     expect_identical(fwd, expected)
     expect_identical(rev_cols, rev(expected))
   }
 })
 
-test_that("munro_pal(2) selects CVD-safe blue/orange pair and reverses post-selection", {
+test_that("munro_pal(2) selects CVD-safe pair and reverses post-selection", {
   expect_identical(munro_pal(2), c("#6F92B2", "#DC6F14"))
   expect_identical(munro_pal(2, direction = -1), c("#DC6F14", "#6F92B2"))
   expect_null(names(munro_pal(2)))
   expect_null(names(munro_pal(2, direction = -1)))
 })
 
-test_that("palette functions warn on overflow and keep trailing NAs after reversal", {
+test_that("palette functions warn on overflow and keep trailing NAs", {
   expect_warning(
     cr_over <- core_range_pal(8),
     "Insufficient values in CoreRange palette: 8 needed, only 6 available\\."

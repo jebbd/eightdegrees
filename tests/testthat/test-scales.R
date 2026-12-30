@@ -1,4 +1,4 @@
-test_that("all six scale_*() functions render expected hex colours without warnings", {
+test_that("all six scale_*() functions render expected hex colours cleanly", {
   df3 <- data.frame(
     x = factor(c("A", "B", "C"), levels = c("A", "B", "C")),
     y = c(1, 2, 3)
@@ -47,7 +47,7 @@ test_that("all six scale_*() functions render expected hex colours without warni
   expect_identical(ld_color_munro$colour, munro_pal(3))
 })
 
-test_that("Munro scales at n = 2 and direction = 1 / -1 render expected colours", {
+test_that("Munro scales handle n = 2 and direction = 1 / -1", {
   df2 <- data.frame(
     x = factor(c("A", "B"), levels = c("A", "B")),
     y = c(1, 2)
@@ -87,7 +87,7 @@ test_that("Munro scales at n = 2 and direction = 1 / -1 render expected colours"
   expect_identical(ld_munro_rev$fill, munro_pal(4, direction = -1))
 })
 
-test_that("scales support positional name, ... forwarding, and aesthetics override", {
+test_that("scales support positional name, dots, and aesthetics override", {
   df3 <- data.frame(
     x = factor(c("A", "B", "C"), levels = c("A", "B", "C")),
     y = c(1, 2, 3)

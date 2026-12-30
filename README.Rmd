@@ -71,7 +71,7 @@ swatches |>
     lineheight = 0.95
   ) +
   scale_fill_identity(guide = "none") +
-  facet_wrap(~ palette, ncol = 1, scales = "free_x") +
+  facet_wrap(~palette, ncol = 1, scales = "free_x") +
   coord_cartesian(ylim = c(0.25, 1.45), clip = "off") +
   theme_void(base_size = 11) +
   theme(
