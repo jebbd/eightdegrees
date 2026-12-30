@@ -36,47 +36,6 @@ devtools::install_github("jebbd/eightdegrees")
 `core_range_pal()`), and corresponding `ggplot2` discrete scale
 functions (`scale_colour_*()`, `scale_color_*()`, and `scale_fill_*()`).
 
-``` r
-library(eightdegrees)
-library(ggplot2)
-
-swatch_df <- function(pal, palette_name) {
-  data.frame(
-    palette = palette_name,
-    x = seq_along(pal),
-    name = names(pal),
-    hex = unname(pal)
-  )
-}
-
-swatches <- rbind(
-  swatch_df(Munro, "Munro (8 colours)"),
-  swatch_df(CoreRange, "CoreRange (6 colours)")
-)
-swatches$palette <- factor(
-  swatches$palette,
-  levels = c("Munro (8 colours)", "CoreRange (6 colours)")
-)
-
-swatches |>
-  ggplot(aes(x = x, y = 1, fill = hex)) +
-  geom_tile(width = 0.92, height = 0.72) +
-  geom_text(
-    aes(label = paste0(name, "\n", hex)),
-    y = 0.48,
-    size = 2.6,
-    lineheight = 0.95
-  ) +
-  scale_fill_identity(guide = "none") +
-  facet_wrap(~palette, ncol = 1, scales = "free_x") +
-  coord_cartesian(ylim = c(0.25, 1.45), clip = "off") +
-  theme_void(base_size = 11) +
-  theme(
-    strip.text = element_text(face = "bold", hjust = 0, margin = margin(b = 4)),
-    plot.margin = margin(6, 8, 6, 8)
-  )
-```
-
 <img src="man/figures/README-swatches-1.png" alt="" width="100%" />
 
 Eight Degrees Brewing concluded the Irish Munro series at six beers in
@@ -94,6 +53,9 @@ American-spelling aliases `scale_color_*()`) in `ggplot2` (&gt;= 3.5.0).
 All scale functions support `direction = -1` to reverse palette order.
 
 ``` r
+library(eightdegrees)
+library(ggplot2)
+
 iris |>
   ggplot(aes(x = Sepal.Length, y = Sepal.Width, colour = Species)) +
   geom_point(size = 2.5, alpha = 0.9) +

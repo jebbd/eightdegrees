@@ -39,7 +39,7 @@ devtools::install_github("jebbd/eightdegrees")
 
 `eightdegrees` exports two named palette vectors (`Munro` and `CoreRange`), two bare palette functions (`munro_pal()` and `core_range_pal()`), and corresponding `ggplot2` discrete scale functions (`scale_colour_*()`, `scale_color_*()`, and `scale_fill_*()`).
 
-```{r swatches, fig.width = 7, fig.height = 3.2, dpi = 150}
+```{r swatches, echo = FALSE, fig.width = 7, fig.height = 3.2, dpi = 150}
 library(eightdegrees)
 library(ggplot2)
 
@@ -87,6 +87,9 @@ Eight Degrees Brewing concluded the Irish Munro series at six beers in 2020 (*Hi
 Use `scale_colour_munro()` / `scale_fill_munro()` and `scale_colour_core_range()` / `scale_fill_core_range()` (with American-spelling aliases `scale_color_*()`) in `ggplot2` (>= 3.5.0). All scale functions support `direction = -1` to reverse palette order.
 
 ```{r iris-point, fig.width = 6.5, fig.height = 3.8, dpi = 150}
+library(eightdegrees)
+library(ggplot2)
+
 iris |>
   ggplot(aes(x = Sepal.Length, y = Sepal.Width, colour = Species)) +
   geom_point(size = 2.5, alpha = 0.9) +
