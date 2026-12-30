@@ -7,32 +7,86 @@
 \alias{scale_fill_munro}
 \alias{scale_colour_munro}
 \alias{scale_color_munro}
-\title{Scale functions to use with GGPlot2}
+\title{Discrete Colour and Fill Scales for \code{ggplot2}}
 \usage{
-scale_fill_core_range(...)
+scale_fill_core_range(
+  name = ggplot2::waiver(),
+  ...,
+  direction = 1,
+  aesthetics = "fill"
+)
 
-scale_colour_core_range(...)
+scale_colour_core_range(
+  name = ggplot2::waiver(),
+  ...,
+  direction = 1,
+  aesthetics = "colour"
+)
 
-scale_color_core_range(...)
+scale_color_core_range(
+  name = ggplot2::waiver(),
+  ...,
+  direction = 1,
+  aesthetics = "colour"
+)
 
-scale_fill_munro(...)
+scale_fill_munro(
+  name = ggplot2::waiver(),
+  ...,
+  direction = 1,
+  aesthetics = "fill"
+)
 
-scale_colour_munro(...)
+scale_colour_munro(
+  name = ggplot2::waiver(),
+  ...,
+  direction = 1,
+  aesthetics = "colour"
+)
 
-scale_color_munro(...)
+scale_color_munro(
+  name = ggplot2::waiver(),
+  ...,
+  direction = 1,
+  aesthetics = "colour"
+)
 }
 \arguments{
-\item{...}{see ggplot2 documentation}
+\item{name}{The name of the scale, used as the legend title. Defaults to
+\code{\link[ggplot2:waiver]{ggplot2::waiver()}}.}
+
+\item{...}{Additional arguments passed on to \code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}}.}
+
+\item{direction}{Sets the order of colours in the scale. If \code{1} (the
+default), colours are ordered as defined in the palette. If \code{-1}, the
+selected in-bounds colours are reversed.}
+
+\item{aesthetics}{Character string or vector of aesthetic names that the
+scale works with. Defaults to \code{"fill"} for \verb{scale_fill_*()} and
+\code{"colour"} for \verb{scale_colour_*()} / \verb{scale_color_*()}.}
+}
+\value{
+A discrete \code{ggplot2} scale object.
 }
 \description{
-scale_fill_* and scale_colour_* functions
+Discrete \verb{scale_fill_*()} and \verb{scale_colour_*()} / \verb{scale_color_*()}
+functions using the \link{CoreRange} and \link{Munro} palettes.
 }
 \examples{
 library(ggplot2)
 
-ggplot(iris,aes(x=Species,y=Sepal.Width,fill=Species))+
-  geom_violin()+scale_fill_core_range()
+ggplot(iris, aes(x = Species, y = Sepal.Width, fill = Species)) +
+  geom_violin() +
+  scale_fill_core_range()
 
-ggplot(iris,aes(x=Sepal.Width,y=Sepal.Length,colour=Species))+
-  geom_point()+scale_colour_munro()
+ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length, colour = Species)) +
+  geom_point() +
+  scale_colour_munro(direction = -1)
+
+if (utils::packageVersion("ggplot2") >= "4.0.0") {
+  ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length, colour = Species)) +
+    geom_point() +
+    theme(palette.colour.discrete = munro_pal)
+}
+
 }

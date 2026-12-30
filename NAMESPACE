@@ -2,6 +2,8 @@
 
 export(CoreRange)
 export(Munro)
+export(core_range_pal)
+export(munro_pal)
 export(scale_color_core_range)
 export(scale_color_munro)
 export(scale_colour_core_range)
