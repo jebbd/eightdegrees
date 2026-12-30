@@ -1,6 +1,6 @@
 Package: eightdegrees
 Title: Eight Degrees Brewing Colour Palettes
-Version: 0.3.1.9000
+Version: 0.4.0
 Authors@R: 
     person("David", "Jebb", , "jebbdaithi@gmail.com", role = c("aut", "cre"))
 Description: Discrete colour palettes and 'ggplot2' scales inspired by the
