@@ -6,13 +6,11 @@
 
 ## Test environments
 
-* local macOS (R 4.6.2, `ggplot2` 4.0.5)
+* local macOS Ventura 13.7.8 (R 4.6.2, `ggplot2` 4.0.5)
 * GitHub Actions (`ubuntu-latest`): R `oldrel-1`, `release`, `devel`
-* GitHub Actions (`ubuntu-24.04`): R `release` with `ggplot2` 3.5.x
-* GitHub Actions (`macos-latest`): R `release`
+* GitHub Actions (`ubuntu-24.04`): R `4.5.1` with `ggplot2` 3.5.x
 * GitHub Actions (`windows-latest`): R `release`
 * Win-builder (`devel`, `release`)
-* macOS-builder (`release`)
 
 ## Downstream dependencies
 
