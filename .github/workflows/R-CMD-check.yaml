@@ -37,8 +37,8 @@ jobs:
           - {os: ubuntu-latest, r: 'oldrel-1'}
           - {
               os: ubuntu-24.04,
-              r: 'release',
-              label: 'ubuntu-24.04 (release, ggplot2 3.5.x)',
+              r: '4.5.1',
+              label: 'ubuntu-24.04 (R 4.5.1, ggplot2 3.5.x)',
               cran: 'https://packagemanager.posit.co/cran/__linux__/noble/2025-08-01',
               ggplot2_35: true
             }
